@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#120d0a">
+<title>Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#120d0a; --panel:#1b1410; --line:#2e231c; --text:#f3e9df; --muted:#a8968a;
+    --ember:#e8692c; --ember2:#f2a33a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .ar{font-family:"Noto Kufi Arabic",sans-serif;direction:rtl}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+
+  header.hero{padding:64px 0 40px;text-align:center;
+    background:radial-gradient(ellipse 80% 70% at 50% 0%,rgba(232,105,44,.28),transparent 70%)}
+  .hero h1{font-family:Fraunces,serif;font-weight:800;font-size:clamp(44px,12vw,76px);letter-spacing:-.02em;line-height:1}
+  .hero .tag{margin-top:14px;font-family:Fraunces,serif;font-size:20px;color:var(--ember2)}
+  .hero .intro{margin:12px auto 0;max-width:440px;color:var(--muted);font-size:15px}
+  .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--muted)}
+  .actions{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none}
+  .btn.primary{background:var(--ember);color:#1a0d05}
+  .btn.ghost{border:1px solid var(--line);color:var(--text)}
+
+  nav.cats{position:sticky;top:0;z-index:5;background:rgba(18,13,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav.cats .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+  nav.cats .wrap::-webkit-scrollbar{display:none}
+  nav.cats a{flex:none;padding:8px 14px;border-radius:999px;font-size:14px;color:var(--muted);text-decoration:none;white-space:nowrap}
+  nav.cats a.on{background:var(--panel);color:var(--text)}
+
+  section.cat{padding:40px 0 8px;scroll-margin-top:60px}
+  .cat-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:6px}
+  .cat-head h2{font-family:Fraunces,serif;font-weight:600;font-size:28px}
+  .cat-head .ar{color:var(--muted);font-size:15px}
+  .note{color:var(--muted);font-size:14px;margin:10px 0 4px}
+
+  .item{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .item:last-child{border-bottom:none}
+  .item .names{flex:1;min-width:0}
+  .item .fr{font-weight:600;font-size:16px}
+  .item .ar{color:var(--muted);font-size:14px;margin-top:2px;text-align:left}
+  .item .desc{color:var(--muted);font-size:13px;margin-top:3px}
+  .price{flex:none;font-weight:600;color:var(--ember2);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+  .packs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 6px}
+  .pack{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+  .pack .p{font-size:12px;color:var(--muted)}
+  .pack .v{font-weight:600;color:var(--ember2);margin-top:2px;font-size:15px;white-space:nowrap}
+  .pack-label{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:40px}
+  .box h3{font-family:Fraunces,serif;font-weight:600;font-size:22px;margin-bottom:12px}
+  .sides{display:flex;flex-wrap:wrap;gap:8px}
+  .sides span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+  .hours div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line)}
+  .hours div:last-child{border:none}
+  .hours .t{font-variant-numeric:tabular-nums;color:var(--ember2)}
+
+  footer{text-align:center;padding:48px 0 60px;color:var(--muted);font-size:14px}
+  footer .social{display:flex;gap:18px;justify-content:center;margin-bottom:14px}
+  footer a{color:var(--text);text-decoration:none}
+  @media (max-width:480px){.packs{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1 id="name"></h1>
+    <p class="tag" id="tagline"></p>
+    <p class="intro" id="intro"></p>
+    <div class="chips" id="services"></div>
+    <div class="actions">
+      <a class="btn primary" id="call">Appeler</a>
+      <a class="btn ghost" id="maps" target="_blank" rel="noopener">Nous trouver</a>
+    </div>
+  </div>
+</header>
+
+<nav class="cats"><div class="wrap" id="nav"></div></nav>
+
+<main class="wrap">
+  <div id="menu"></div>
+
+  <div class="box">
+    <h3>Offert avec chaque viande fumée</h3>
+    <div class="sides" id="sides"></div>
+  </div>
+
+  <div class="box">
+    <h3>Horaires</h3>
+    <div class="hours" id="hours"></div>
+    <p class="note" id="hoursNote"></p>
+  </div>
+</main>
+
+<footer>
+  <div class="social" id="social"></div>
+  <div id="copy"></div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+  const R = RESTAURANT;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fmt = n => n === 0 ? "Offerte" : n.toLocaleString("fr-FR").replace(/ | /g, " ") + " " + R.currency;
+  const slug = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^\w]+/g, "-");
+
+  document.title = R.name + " — Menu";
+  $("name").textContent = R.name;
+  $("tagline").textContent = R.tagline;
+  $("intro").textContent = R.intro;
+  $("services").innerHTML = R.services.map(s => `<span class="chip">${esc(s)}</span>`).join("");
+  $("call").href = "tel:" + R.phoneIntl;
+  $("call").textContent = "Appeler · " + R.phone;
+  $("maps").href = R.mapsUrl;
+
+  $("nav").innerHTML = MENU.map(c => `<a href="#${slug(c.title)}">${esc(c.title)}</a>`).join("");
+
+  $("menu").innerHTML = MENU.map(c => {
+    const packs = c.packs ? `<div class="packs">${c.packs.map(p =>
+      `<div class="pack"><div class="p">${p.people} pers.</div><div class="v">${fmt(p.price)}</div></div>`).join("")}</div>` : "";
+    const items = c.items.map(i => `
+      <div class="item">
+        <div class="names">
+          <div class="fr">${esc(i.fr)}</div>
+          ${i.ar ? `<div class="ar">${esc(i.ar)}</div>` : ""}
+          ${i.desc ? `<div class="desc">${esc(i.desc)}</div>` : ""}
+        </div>
+        ${i.pack ? `<span class="pack-label">Pack</span>` : `<div class="price">${fmt(i.price)}</div>`}
+      </div>`).join("");
+    return `<section class="cat" id="${slug(c.title)}">
+      <div class="cat-head"><h2>${esc(c.title)}</h2>${c.ar ? `<span class="ar">${esc(c.ar)}</span>` : ""}</div>
+      ${c.note ? `<p class="note">${esc(c.note)}</p>` : ""}${packs}${items}</section>`;
+  }).join("");
+
+  $("sides").innerHTML = R.freeSides.map(s => `<span>${esc(s)}</span>`).join("");
+  $("hours").innerHTML = R.hours.map(h => `<div><span>${esc(h.days)}</span><span class="t">${esc(h.time)}</span></div>`).join("");
+  $("hoursNote").textContent = R.hoursNote;
+
+  const soc = [["Instagram", R.instagram], ["Facebook", R.facebook], ["TikTok", R.tiktok]].filter(s => s[1]);
+  $("social").innerHTML = soc.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join("");
+  $("copy").textContent = "© " + new Date().getFullYear() + " " + R.name;
+
+  // highlight current category in the nav
+  const links = [...document.querySelectorAll("nav.cats a")];
+  const obs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => {
+      const on = a.getAttribute("href") === "#" + e.target.id;
+      a.classList.toggle("on", on);
+      if (on) a.scrollIntoView({block: "nearest", inline: "center", behavior: "smooth"});
+    });
+  }), {rootMargin: "-40% 0px -55% 0px"});
+  document.querySelectorAll("section.cat").forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
